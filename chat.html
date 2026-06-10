@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+<style>
+body{
+    height:100vh;
+}
+#container{
+    display:flex;
+    justify-content:center;
+    height:100%;
+    align-items:end;
+     
+}
+#messaggio{
+    height:2rem;
+    width:30rem;
+    margin-bottom:20vh;
+    border-radius:15px;
+    padding-left:1rem;
+    padding-right:1rem;
+
+
+}
+#messaggio:focus{
+    height:3rem;
+    width:40rem;
+    background-color: black;
+    color:white;
+    
+    
+    
+}
+
+
+</style>
+<script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+
+</head>
+<body>
+    <div id="container">   
+         <input type="text" name="messaggio" id="messaggio" value="" placeholder="Scrivi">
+    </div>
+<script type="text/javascript">
+
+    
+
+
+    var input_box=document.getElementById("messaggio");
+    const user= io("http://localhost:3000");
+     document.addEventListener("keydown",(event)=>
+    {
+        if(event.key=="Enter")
+            user.emit("msg_client",input_box.value);
+    });
+   
+
+    user.on("msg_server",(testo)=>{
+        alert(testo);
+    }
+    )
+
+    
+   
+
+
+
+
+
+</script>
+    
+</body>
+</html>
